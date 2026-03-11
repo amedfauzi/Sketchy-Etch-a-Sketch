@@ -1,9 +1,12 @@
-function createTile() {
+function createTile(size = 16) {
+    const container = document.querySelector('.container');
+    container.innerHTML = '';
     const tile = document.createElement('div');
     tile.classList.add('tile');
+    tile.style.width = `${100  / size}%`;
+    tile.style.aspectRatio = '1 / 1';
 
-    const container = document.querySelector('.container');
-    for (let i = 0; i < 256; i++) {
+    for (let i = 0; i < (size * size); i++) {
         container.appendChild(tile.cloneNode());
     }
 
@@ -13,6 +16,19 @@ function createTile() {
             tile.classList.add('hovered');
         })
     })
+
+
 }
 
 createTile();
+
+
+const button = document.querySelector('.btn-change');
+button.addEventListener('click', () => {
+    const newSize = prompt('Enter new grid size (e.g., 16 for 16x16):');
+    if (!isNaN(newSize) && newSize> 0 && newSize <= 100) {
+        createTile(newSize);
+    } else {
+        alert('Please enter a valid number between 1 and 100.');
+    }
+});

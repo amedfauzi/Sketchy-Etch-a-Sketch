@@ -3,6 +3,12 @@ body {
     align-items: center;
     height: 100vh;
     margin: 0;
+    flex-direction: column;
+}
+
+.btn-change {
+    margin: 20px;
+    padding: 10px
 }
 
 .container {
@@ -15,9 +21,8 @@ body {
 
 .tile {
     background-color: #eee;
-    width: 45px;
-    aspect-ratio: 1 / 1;
-    margin: 0.5px;
+    box-sizing: border-box;
+    border: 0.5px solid white;
 }
 
 .hovered {
