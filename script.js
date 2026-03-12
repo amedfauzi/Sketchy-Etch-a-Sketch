@@ -13,7 +13,7 @@ function createTile(size = 16) {
     const tiles = document.querySelectorAll('.tile');
     tiles.forEach(tile => {
         tile.addEventListener('mouseover', () => {
-            tile.classList.add('hovered');
+            tile.style.opacity = parseFloat(tile.style.opacity || 0.1) + 0.1;
         })
     })
 
