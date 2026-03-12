@@ -6,6 +6,11 @@ function createTile(size = 16) {
     tile.style.width = `${100  / size}%`;
     tile.style.aspectRatio = '1 / 1';
 
+    const r = Math.floor(Math.random() * 256);
+    const g = Math.floor(Math.random() * 256);
+    const b = Math.floor(Math.random() * 256);
+    tile.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+
     for (let i = 0; i < (size * size); i++) {
         container.appendChild(tile.cloneNode());
     }
